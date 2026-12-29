@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing &amp; Subscription — Pixora AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#8B5CF6',
+        'brand-violet-soft': '#A78BFA',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'error': '#E0453E',
+        'on-error': '#070707',
+        'warning': '#CA801E',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#6D3BD7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9DDFF',
+        'light-on-primary-container': '#23005C',
+        'light-secondary': '#F5EEFF',
+        'light-on-secondary': '#381385',
+        'light-surface': '#F7F7FA',
+        'light-on-surface': '#141418',
+        'light-surface-secondary': '#EFEFF5',
+        'light-on-surface-secondary': '#141418',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#141418',
+        'light-muted': '#5F5E61',
+        'light-border': '#E2E2E9',
+        'light-border-strong': '#C8C5CA',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#0F0F12',
+        'dark-primary-container': '#3C0091',
+        'dark-on-primary-container': '#E9DDFF',
+        'dark-secondary': '#272730',
+        'dark-on-secondary': '#F5F5F7',
+        'dark-surface': '#111114',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-secondary': '#19191F',
+        'dark-on-surface-secondary': '#F5F5F7',
+        'dark-surface-card': '#1F1F27',
+        'dark-on-surface-card': '#F5F5F7',
+        'dark-muted': '#A1A1AA',
+        'dark-border': '#303039',
+        'dark-border-strong': '#47464A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <header class="h-16 border-b border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-secondary">
+    <div class="max-w-7xl mx-auto h-full px-page-margin flex items-center justify-between">
+      <a href="../landing/LandingDesktop.html" class="inline-flex items-center gap-gutter-sm">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="8" class="fill-light-primary dark:fill-dark-primary"></rect>
+          <path d="M11.5 25.5V10.5H20C22.7614 10.5 25 12.7386 25 15.5C25 18.2614 22.7614 20.5 20 20.5H15.5" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="square"></path>
+          <path d="M15.5 20.5V25.5" stroke="#E9DDFF" stroke-width="2.75" stroke-linecap="square"></path>
+        </svg>
+        <span data-design-text-token="title-lg" class="font-title text-title-lg">Pixora AI</span>
+      </a>
+      <div class="flex items-center gap-gutter-md">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-muted dark:text-dark-muted">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center justify-center h-9 px-gutter-lg rounded border border-light-border dark:border-dark-border font-label text-label-lg">Back to Dashboard</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-page-margin py-section flex flex-col gap-gutter-2xl">
+    <!-- Header & Status -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Plans &amp; Subscription</h1>
+      <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border">
+        <span class="w-2 h-2 rounded-full bg-success"></span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Current Plan: Pro</span>
+      </div>
+    </div>
+
+    <!-- 3 Tiers -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl items-stretch">
+      <!-- Free -->
+      <article class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Free</h2>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">₹0</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">/ month</span>
+          </div>
+          <ul class="flex flex-col gap-gutter-sm text-body-sm text-light-muted dark:text-dark-muted pt-gutter-sm">
+            <li class="flex items-center gap-gutter-sm"><i data-lucide="check" class="w-4 h-4 text-success"></i><span>Standard Image Editor</span></li>
+            <li class="flex items-center gap-gutter-sm"><i data-lucide="check" class="w-4 h-4 text-success"></i><span>Resize, Compress &amp; Convert</span></li>
+            <li class="flex items-center gap-gutter-sm"><i data-lucide="check" class="w-4 h-4 text-success"></i><span>1 GB Cloud Storage</span></li>
+          </ul>
+        </div>
+        <button type="button" class="h-10 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-secondary font-label text-label-lg hover:border-brand-violet">Downgrade to Free</button>
+      </article>
+
+      <!-- Pro (Current) -->
+      <article class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border-2 border-brand-violet p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Pro</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">Current Plan</span>
+          </div>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">₹XXX</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">/ month</span>
+          </div>
+          <ul class="flex flex-col gap-gutter-sm text-body-sm text-light-muted dark:text-dark-muted pt-gutter-sm">
+            <li class="flex items-center gap-gutter-sm"><i data-lucide="check" class="w-4 h-4 text-success"></i><span>Unlimited Background Removal</span></li>
+            <li class="flex items-center gap-gutter-sm"><i data-lucide="check" class="w-4 h-4 text-success"></i><span>High-res PNG, JPG &amp; WebP</span></li>
+            <li class="flex items-center gap-gutter-sm"><i data-lucide="check" class="w-4 h-4 text-success"></i><span>10 GB Cloud Storage</span></li>
+          </ul>
+        </div>
+        <button type="button" disabled class="h-10 rounded bg-light-surface-secondary dark:bg-dark-secondary text-light-muted dark:text-dark-muted font-label text-label-lg cursor-not-allowed">Active Plan</button>
+      </article>
+
+      <!-- Premium -->
+      <article class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Premium</h2>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg tabular-nums">₹XXX</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">/ month</span>
+          </div>
+          <ul class="flex flex-col gap-gutter-sm text-body-sm text-light-muted dark:text-dark-muted pt-gutter-sm">
+            <li class="flex items-center gap-gutter-sm"><i data-lucide="check" class="w-4 h-4 text-success"></i><span>Everything in Pro</span></li>
+            <li class="flex items-center gap-gutter-sm"><i data-lucide="check" class="w-4 h-4 text-success"></i><span>Priority AI Queue &amp; Batch Export</span></li>
+            <li class="flex items-center gap-gutter-sm"><i data-lucide="check" class="w-4 h-4 text-success"></i><span>100 GB Cloud Storage</span></li>
+          </ul>
+        </div>
+        <button id="btn-upgrade-premium" type="button" class="h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">Upgrade with Razorpay</button>
+      </article>
+    </section>
+
+    <!-- Feature Comparison Table -->
+    <section class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border overflow-hidden">
+      <div class="px-gutter-xl py-gutter-lg border-b border-light-border dark:border-dark-border">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Feature Comparison</h2>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-border dark:border-dark-border bg-light-surface-secondary dark:bg-dark-surface-secondary text-label-md">
+              <th class="py-gutter-md px-gutter-xl font-medium">Capability</th>
+              <th class="py-gutter-md px-gutter-xl font-medium">Free</th>
+              <th class="py-gutter-md px-gutter-xl font-medium">Pro</th>
+              <th class="py-gutter-md px-gutter-xl font-medium">Premium</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-border dark:divide-dark-border text-body-sm">
+            <tr>
+              <td class="py-gutter-md px-gutter-xl">Background Remover</td>
+              <td class="py-gutter-md px-gutter-xl text-light-muted dark:text-dark-muted tabular-nums">5 / month</td>
+              <td class="py-gutter-md px-gutter-xl">Unlimited</td>
+              <td class="py-gutter-md px-gutter-xl">Unlimited + Priority</td>
+            </tr>
+            <tr>
+              <td class="py-gutter-md px-gutter-xl">Cloud Storage</td>
+              <td class="py-gutter-md px-gutter-xl text-light-muted dark:text-dark-muted tabular-nums">1 GB</td>
+              <td class="py-gutter-md px-gutter-xl tabular-nums">10 GB</td>
+              <td class="py-gutter-md px-gutter-xl tabular-nums">100 GB</td>
+            </tr>
+            <tr>
+              <td class="py-gutter-md px-gutter-xl">Export Formats</td>
+              <td class="py-gutter-md px-gutter-xl text-light-muted dark:text-dark-muted">PNG, JPG</td>
+              <td class="py-gutter-md px-gutter-xl">PNG, JPG, WebP</td>
+              <td class="py-gutter-md px-gutter-xl">PNG, JPG, WebP + Batch</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Razorpay Checkout Preview & Payment Confirmation -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+      <!-- Razorpay Checkout Sheet -->
+      <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-gutter-md">
+          <div>
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Razorpay Checkout</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">Pixora AI Premium — Monthly</p>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded bg-light-surface-secondary dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border">Razorpay</span>
+        </div>
+        <div class="flex flex-col gap-gutter-sm text-body-sm">
+          <div class="flex justify-between">
+            <span class="text-light-muted dark:text-dark-muted">Subtotal</span>
+            <span class="font-mono tabular-nums">₹XXX.00</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-light-muted dark:text-dark-muted">GST (18%)</span>
+            <span class="font-mono tabular-nums">₹XX.00</span>
+          </div>
+          <div class="flex justify-between pt-gutter-sm border-t border-light-border dark:border-dark-border font-medium">
+            <span>Total Payable</span>
+            <span class="font-mono tabular-nums">₹XXX.00</span>
+          </div>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Payment Method</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" class="h-9 rounded border border-brand-violet bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">UPI</button>
+            <button type="button" class="h-9 rounded border border-light-border dark:border-dark-border font-label text-label-sm">Card</button>
+            <button type="button" class="h-9 rounded border border-light-border dark:border-dark-border font-label text-label-sm">Netbanking</button>
+          </div>
+        </div>
+        <button id="btn-pay-razorpay" type="button" class="h-10 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">Pay with Razorpay</button>
+      </div>
+
+      <!-- Payment Confirmation State -->
+      <div id="payment-confirmation" class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <div class="w-10 h-10 rounded-full bg-success/15 text-success flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md">Payment Confirmed</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">Your Pixora AI Premium subscription is active. Receipt sent to alex@studio.co.</p>
+          </div>
+        </div>
+        <div class="rounded bg-light-surface-secondary dark:bg-dark-surface-secondary p-gutter-md flex flex-col gap-gutter-xs text-mono-sm font-mono">
+          <div class="flex justify-between">
+            <span class="text-light-muted dark:text-dark-muted">Payment ID</span>
+            <span>pay_Px92K8mN4qR1</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-light-muted dark:text-dark-muted">Status</span>
+            <span class="text-emerald-700 dark:text-success font-medium">Captured</span>
+          </div>
+        </div>
+        <a href="../dashboard/Dashboard.html" class="inline-flex items-center justify-center h-10 rounded border border-light-border dark:border-dark-border font-label text-label-lg hover:border-brand-violet">Return to Workspace</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    });
+  </script>
+
+
+</body></html>

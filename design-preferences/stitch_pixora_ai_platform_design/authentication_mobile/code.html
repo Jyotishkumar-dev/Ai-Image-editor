@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authentication Mobile — Pixora AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#8B5CF6',
+        'brand-violet-soft': '#A78BFA',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'error': '#E0453E',
+        'on-error': '#070707',
+        'warning': '#CA801E',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#6D3BD7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9DDFF',
+        'light-on-primary-container': '#23005C',
+        'light-secondary': '#F5EEFF',
+        'light-on-secondary': '#381385',
+        'light-surface': '#F7F7FA',
+        'light-on-surface': '#141418',
+        'light-surface-secondary': '#EFEFF5',
+        'light-on-surface-secondary': '#141418',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#141418',
+        'light-muted': '#5F5E61',
+        'light-border': '#E2E2E9',
+        'light-border-strong': '#C8C5CA',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#0F0F12',
+        'dark-primary-container': '#3C0091',
+        'dark-on-primary-container': '#E9DDFF',
+        'dark-secondary': '#272730',
+        'dark-on-secondary': '#F5F5F7',
+        'dark-surface': '#111114',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-secondary': '#19191F',
+        'dark-on-surface-secondary': '#F5F5F7',
+        'dark-surface-card': '#1F1F27',
+        'dark-on-surface-card': '#F5F5F7',
+        'dark-muted': '#A1A1AA',
+        'dark-border': '#303039',
+        'dark-border-strong': '#47464A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="flex items-center justify-between">
+      <a href="../landing/LandingMobile.html" class="inline-flex items-center gap-gutter-sm">
+        <svg width="24" height="24" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="8" class="fill-light-primary dark:fill-dark-primary"></rect>
+          <path d="M11.5 25.5V10.5H20C22.7614 10.5 25 12.7386 25 15.5C25 18.2614 22.7614 20.5 20 20.5H15.5" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="square"></path>
+          <path d="M15.5 20.5V25.5" stroke="#E9DDFF" stroke-width="2.75" stroke-linecap="square"></path>
+        </svg>
+        <span data-design-text-token="title-md" class="font-title text-title-md">Pixora AI</span>
+      </a>
+      <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card text-light-muted dark:text-dark-muted">
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+      </button>
+    </header>
+
+    <main class="my-auto py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border p-gutter-xl flex flex-col gap-gutter-lg">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile">Sign in to Pixora AI</h1>
+
+        <button type="button" class="w-full h-11 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-secondary inline-flex items-center justify-center gap-gutter-sm font-label text-label-lg">
+          <i data-lucide="chrome" class="w-4 h-4" aria-hidden="true"></i>
+          <span>Continue with Google</span>
+        </button>
+
+        <form class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Email</span>
+            <input type="email" value="alex@studio.co" class="w-full h-11 px-gutter-md rounded bg-light-surface dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border text-body-md focus:border-brand-violet focus:ring-1 focus:ring-brand-violet focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Password</span>
+            <input type="password" value="••••••••••" class="w-full h-11 px-gutter-md rounded bg-light-surface dark:bg-dark-surface-secondary border border-light-border dark:border-dark-border text-body-md focus:border-brand-violet focus:ring-1 focus:ring-brand-violet focus:outline-none">
+          </label>
+          <button type="submit" class="w-full h-11 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Sign In</button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="text-center">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">© 2026 Pixora AI</span>
+    </footer>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    });
+  </script>
+
+
+</body></html>

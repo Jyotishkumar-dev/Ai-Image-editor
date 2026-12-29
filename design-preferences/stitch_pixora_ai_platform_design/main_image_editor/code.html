@@ -1,0 +1,619 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Image Editor — Pixora AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#8B5CF6',
+        'brand-violet-soft': '#A78BFA',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'error': '#E0453E',
+        'on-error': '#070707',
+        'warning': '#CA801E',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#6D3BD7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E9DDFF',
+        'light-on-primary-container': '#23005C',
+        'light-secondary': '#F5EEFF',
+        'light-on-secondary': '#381385',
+        'light-surface': '#F7F7FA',
+        'light-on-surface': '#141418',
+        'light-surface-secondary': '#EFEFF5',
+        'light-on-surface-secondary': '#141418',
+        'light-surface-card': '#FFFFFF',
+        'light-on-surface-card': '#141418',
+        'light-muted': '#5F5E61',
+        'light-border': '#E2E2E9',
+        'light-border-strong': '#C8C5CA',
+        'dark-primary': '#8B5CF6',
+        'dark-on-primary': '#0F0F12',
+        'dark-primary-container': '#3C0091',
+        'dark-on-primary-container': '#E9DDFF',
+        'dark-secondary': '#272730',
+        'dark-on-secondary': '#F5F5F7',
+        'dark-surface': '#111114',
+        'dark-on-surface': '#F5F5F7',
+        'dark-surface-secondary': '#19191F',
+        'dark-on-surface-secondary': '#F5F5F7',
+        'dark-surface-card': '#1F1F27',
+        'dark-on-surface-card': '#F5F5F7',
+        'dark-muted': '#A1A1AA',
+        'dark-border': '#303039',
+        'dark-border-strong': '#47464A',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .checkerboard-bg {
+      background-image: linear-gradient(45deg, rgba(161, 161, 170, 0.14) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(161, 161, 170, 0.14) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(161, 161, 170, 0.14) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(161, 161, 170, 0.14) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Editor Toolbar -->
+    <header class="h-14 shrink-0 px-gutter-lg bg-light-surface-card dark:bg-dark-surface-secondary border-b border-light-border dark:border-dark-border flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Brand + Project Name -->
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <a href="../dashboard/Dashboard.html" aria-label="Back to Pixora AI Dashboard" class="inline-flex items-center gap-gutter-sm shrink-0 rounded p-gutter-xs hover:bg-light-surface-secondary dark:hover:bg-dark-secondary transition-colors duration-state-change">
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="2" y="2" width="32" height="32" rx="8" class="fill-light-primary dark:fill-dark-primary"></rect>
+            <path d="M11.5 25.5V10.5H20C22.7614 10.5 25 12.7386 25 15.5C25 18.2614 22.7614 20.5 20 20.5H15.5" stroke="#FFFFFF" stroke-width="2.75" stroke-linecap="square"></path>
+            <path d="M15.5 20.5V25.5" stroke="#E9DDFF" stroke-width="2.75" stroke-linecap="square"></path>
+          </svg>
+        </a>
+        <div class="h-5 w-px bg-light-border dark:bg-dark-border"></div>
+        <div class="flex items-center gap-gutter-sm">
+          <input type="text" value="Terracotta Studio Vase" aria-label="Project name" class="bg-transparent border border-transparent hover:border-light-border dark:hover:border-dark-border focus:border-brand-violet focus:bg-light-surface dark:focus:bg-dark-surface rounded px-gutter-sm py-gutter-xs font-title text-title-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-violet w-52">
+          <span id="save-status-badge" data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-secondary dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-label text-label-sm text-light-muted dark:text-dark-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            Saved
+          </span>
+        </div>
+      </div>
+
+      <!-- Center: History & Zoom Controls -->
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs pr-gutter-sm border-r border-light-border dark:border-dark-border">
+          <!-- COMPONENT: button-icon -->
+          <button id="btn-undo" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Undo" title="Undo (Ctrl+Z)" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-secondary transition-colors duration-state-change">
+            <i data-lucide="undo-2" class="w-4 h-4"></i>
+          </button>
+          <button id="btn-redo" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Redo" title="Redo (Ctrl+Shift+Z)" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-secondary transition-colors duration-state-change">
+            <i data-lucide="redo-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button id="btn-zoom-out" type="button" aria-label="Zoom out" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-secondary transition-colors duration-state-change">
+            <i data-lucide="zoom-out" class="w-4 h-4"></i>
+          </button>
+          <span id="zoom-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums w-12 text-center">100%</span>
+          <button id="btn-zoom-in" type="button" aria-label="Zoom in" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-secondary transition-colors duration-state-change">
+            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="h-5 w-px bg-light-border dark:bg-dark-border mx-gutter-xs"></div>
+
+        <!-- COMPONENT: button-tertiary -->
+        <button id="btn-reset-all" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center gap-gutter-xs h-9 px-gutter-md rounded text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-secondary transition-colors duration-state-change">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Reset</span>
+        </button>
+      </div>
+
+      <!-- Right: Theme Toggle, Save, Export -->
+      <div class="flex items-center gap-gutter-sm">
+        <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <!-- COMPONENT: button-secondary -->
+        <button id="btn-save" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-lg rounded bg-light-surface-card dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface border border-light-border dark:border-dark-border hover:bg-light-surface-secondary dark:hover:bg-dark-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Save</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="btn-export" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm h-9 px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <i data-lucide="download" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Export</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Pane Studio Workspace -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Left Tool Rail -->
+      <aside aria-label="Editing tools" class="w-16 shrink-0 bg-light-surface-card dark:bg-dark-surface-secondary border-r border-light-border dark:border-dark-border py-gutter-md flex flex-col items-center gap-gutter-xs">
+        <button type="button" data-tool="select" class="tool-btn w-12 py-gutter-sm rounded flex flex-col items-center gap-gutter-xs text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-card transition-colors duration-state-change">
+          <i data-lucide="mouse-pointer-2" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Select</span>
+        </button>
+
+        <button type="button" data-tool="crop" class="tool-btn w-12 py-gutter-sm rounded flex flex-col items-center gap-gutter-xs text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-card transition-colors duration-state-change">
+          <i data-lucide="crop" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Crop</span>
+        </button>
+
+        <button type="button" data-tool="resize" class="tool-btn w-12 py-gutter-sm rounded flex flex-col items-center gap-gutter-xs text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-card transition-colors duration-state-change">
+          <i data-lucide="scaling" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Resize</span>
+        </button>
+
+        <button type="button" data-tool="rotate" class="tool-btn w-12 py-gutter-sm rounded flex flex-col items-center gap-gutter-xs text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-card transition-colors duration-state-change">
+          <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Rotate</span>
+        </button>
+
+        <button type="button" data-tool="flip" class="tool-btn w-12 py-gutter-sm rounded flex flex-col items-center gap-gutter-xs text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-card transition-colors duration-state-change">
+          <i data-lucide="flip-horizontal-2" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Flip</span>
+        </button>
+
+        <div class="w-8 h-px bg-light-border dark:bg-dark-border my-gutter-xs"></div>
+
+        <button type="button" data-tool="adjust" aria-pressed="true" class="tool-btn w-12 py-gutter-sm rounded flex flex-col items-center gap-gutter-xs bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-brand-violet/40 transition-colors duration-state-change">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Adjust</span>
+        </button>
+
+        <button type="button" data-tool="filters" class="tool-btn w-12 py-gutter-sm rounded flex flex-col items-center gap-gutter-xs text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-card transition-colors duration-state-change">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Filters</span>
+        </button>
+
+        <button type="button" data-tool="bg-remove" class="tool-btn w-12 py-gutter-sm rounded flex flex-col items-center gap-gutter-xs text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-card transition-colors duration-state-change">
+          <i data-lucide="eraser" class="w-4 h-4"></i>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">BG</span>
+        </button>
+      </aside>
+
+      <!-- Center Image Canvas -->
+      <main class="flex-1 relative bg-light-surface-secondary dark:bg-dark-surface flex flex-col items-center justify-center p-gutter-2xl overflow-hidden">
+
+        <!-- Toast / Processing Banner -->
+        <div id="editor-toast" hidden class="absolute top-gutter-lg left-1/2 -translate-x-1/2 z-20 px-gutter-lg py-gutter-sm rounded-md bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border flex items-center gap-gutter-sm">
+          <span id="toast-dot" class="w-2 h-2 rounded-full bg-success"></span>
+          <span id="toast-message" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Changes saved to project</span>
+        </div>
+
+        <!-- Canvas Frame -->
+        <div id="canvas-stage" class="relative max-w-2xl w-full rounded-md overflow-hidden border border-light-border dark:border-dark-border bg-light-surface-card dark:bg-dark-surface-card transition-transform duration-state-change">
+          <div id="canvas-bg-layer" class="relative w-full aspect-[4/3] flex items-center justify-center overflow-hidden">
+            <img id="editor-image" src="images/image_1.png" alt="Terracotta ceramic vase with eucalyptus stems on travertine pedestal" class="w-full h-full object-cover transition-transform duration-state-change">
+
+            <!-- Crop Overlay (shown when Crop tool is active) -->
+            <div id="crop-overlay" hidden class="absolute inset-6 border-2 border-brand-violet pointer-events-none">
+              <div class="absolute -top-1.5 -left-1.5 w-3 h-3 bg-light-surface-card border-2 border-brand-violet rounded-sm"></div>
+              <div class="absolute -top-1.5 -right-1.5 w-3 h-3 bg-light-surface-card border-2 border-brand-violet rounded-sm"></div>
+              <div class="absolute -bottom-1.5 -left-1.5 w-3 h-3 bg-light-surface-card border-2 border-brand-violet rounded-sm"></div>
+              <div class="absolute -bottom-1.5 -right-1.5 w-3 h-3 bg-light-surface-card border-2 border-brand-violet rounded-sm"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Canvas Utility Bar -->
+        <div class="mt-gutter-xl inline-flex items-center gap-gutter-md px-gutter-lg py-gutter-sm rounded-full bg-light-surface-card dark:bg-dark-surface-card border border-light-border dark:border-dark-border">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-muted dark:text-dark-muted tabular-nums">2400 × 1800 px</span>
+          <div class="h-4 w-px bg-light-border dark:bg-dark-border"></div>
+          <button id="btn-compare" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface hover:text-brand-violet transition-colors duration-state-change">
+            <i data-lucide="split-square-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Hold for Original</span>
+          </button>
+          <div class="h-4 w-px bg-light-border dark:bg-dark-border"></div>
+          <button id="btn-pan-mode" type="button" class="inline-flex items-center gap-gutter-xs text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <i data-lucide="hand" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Pan</span>
+          </button>
+        </div>
+
+      </main>
+
+      <!-- Right Properties Panel -->
+      <aside aria-label="Tool properties" class="w-80 shrink-0 bg-light-surface-card dark:bg-dark-surface-secondary border-l border-light-border dark:border-dark-border p-gutter-xl flex flex-col justify-between gap-gutter-xl overflow-y-auto">
+
+        <!-- Panel: Adjust (Default) -->
+        <div id="panel-adjust" class="tool-panel flex flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Adjustments</h2>
+            <button id="btn-reset-adjust" type="button" class="font-label text-label-md text-light-muted dark:text-dark-muted hover:text-brand-violet transition-colors">Reset</button>
+          </div>
+
+          <div class="flex flex-col gap-gutter-lg">
+            <!-- COMPONENT: slider-continuous -->
+            <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Brightness</span>
+                <span id="val-brightness" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-muted dark:text-dark-muted tabular-nums">0</span>
+              </div>
+              <input id="slider-brightness" type="range" min="-50" max="50" value="0" step="1" class="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-light-border-strong dark:bg-dark-border accent-brand-violet">
+            </label>
+
+            <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Contrast</span>
+                <span id="val-contrast" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-muted dark:text-dark-muted tabular-nums">0</span>
+              </div>
+              <input id="slider-contrast" type="range" min="-50" max="50" value="0" step="1" class="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-light-border-strong dark:bg-dark-border accent-brand-violet">
+            </label>
+
+            <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Saturation</span>
+                <span id="val-saturation" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-muted dark:text-dark-muted tabular-nums">0</span>
+              </div>
+              <input id="slider-saturation" type="range" min="-50" max="50" value="0" step="1" class="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-light-border-strong dark:bg-dark-border accent-brand-violet">
+            </label>
+
+            <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Temperature</span>
+                <span id="val-temperature" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-muted dark:text-dark-muted tabular-nums">0</span>
+              </div>
+              <input id="slider-temperature" type="range" min="-50" max="50" value="0" step="1" class="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-light-border-strong dark:bg-dark-border accent-brand-violet">
+            </label>
+          </div>
+        </div>
+
+        <!-- Panel: Filters -->
+        <div id="panel-filters" hidden class="tool-panel flex flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Filters</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">6 Presets</span>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <button type="button" data-filter="none" class="filter-preset rounded border-2 border-brand-violet bg-light-surface dark:bg-dark-surface-card p-gutter-xs flex flex-col gap-gutter-xs text-left">
+              <img src="images/image_1.png" alt="Original preset" class="w-full h-16 object-cover rounded-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface px-gutter-xs">Original</span>
+            </button>
+            <button type="button" data-filter="contrast(1.15) saturate(1.1)" class="filter-preset rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card p-gutter-xs flex flex-col gap-gutter-xs text-left hover:border-brand-violet">
+              <img src="images/image_1.png" alt="Studio Crisp preset" style="filter: contrast(1.15) saturate(1.1)" class="w-full h-16 object-cover rounded-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface px-gutter-xs">Studio Crisp</span>
+            </button>
+            <button type="button" data-filter="sepia(0.25) contrast(1.05)" class="filter-preset rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card p-gutter-xs flex flex-col gap-gutter-xs text-left hover:border-brand-violet">
+              <img src="images/image_1.png" alt="Warm Film preset" style="filter: sepia(0.25) contrast(1.05)" class="w-full h-16 object-cover rounded-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface px-gutter-xs">Warm Film</span>
+            </button>
+            <button type="button" data-filter="grayscale(1) contrast(1.1)" class="filter-preset rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card p-gutter-xs flex flex-col gap-gutter-xs text-left hover:border-brand-violet">
+              <img src="images/image_1.png" alt="Monochrome preset" style="filter: grayscale(1) contrast(1.1)" class="w-full h-16 object-cover rounded-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface px-gutter-xs">Monochrome</span>
+            </button>
+          </div>
+          <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Filter Intensity</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-muted dark:text-dark-muted tabular-nums">85%</span>
+            </div>
+            <input type="range" min="0" max="100" value="85" step="1" class="w-full h-1.5 rounded-full appearance-none cursor-pointer bg-light-border-strong dark:bg-dark-border accent-brand-violet">
+          </label>
+        </div>
+
+        <!-- Panel: Crop -->
+        <div id="panel-crop" hidden class="tool-panel flex flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Crop</h2>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Aspect Ratio</span>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" class="h-8 rounded border border-brand-violet bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-md">Free</button>
+              <button type="button" class="h-8 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface font-label text-label-md">1:1</button>
+              <button type="button" class="h-8 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface font-label text-label-md">4:3</button>
+              <button type="button" class="h-8 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface font-label text-label-md">16:9</button>
+              <button type="button" class="h-8 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface font-label text-label-md">9:16</button>
+              <button type="button" class="h-8 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface font-label text-label-md">3:2</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Width (px)</span>
+              <input type="number" value="2160" class="w-full h-9 px-gutter-md rounded bg-light-surface dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Height (px)</span>
+              <input type="number" value="1620" class="w-full h-9 px-gutter-md rounded bg-light-surface dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            </label>
+          </div>
+          <div class="flex items-center gap-gutter-sm pt-gutter-sm">
+            <button id="btn-apply-crop" type="button" class="flex-1 h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Apply</button>
+            <button id="btn-cancel-crop" type="button" class="flex-1 h-9 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Panel: Rotate & Flip -->
+        <div id="panel-rotate" hidden class="tool-panel flex flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Rotate &amp; Flip</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button id="btn-rot-left" type="button" class="h-9 px-gutter-md rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center gap-gutter-sm hover:border-brand-violet">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">-90°</span>
+            </button>
+            <button id="btn-rot-right" type="button" class="h-9 px-gutter-md rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center gap-gutter-sm hover:border-brand-violet">
+              <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">+90°</span>
+            </button>
+            <button id="btn-flip-h" type="button" class="h-9 px-gutter-md rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center gap-gutter-sm hover:border-brand-violet">
+              <i data-lucide="flip-horizontal-2" class="w-4 h-4"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Flip H</span>
+            </button>
+            <button id="btn-flip-v" type="button" class="h-9 px-gutter-md rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface-card text-light-on-surface dark:text-dark-on-surface inline-flex items-center justify-center gap-gutter-sm hover:border-brand-violet">
+              <i data-lucide="flip-vertical-2" class="w-4 h-4"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Flip V</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel: Resize -->
+        <div id="panel-resize" hidden class="tool-panel flex flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Resize Image</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Width (px)</span>
+              <input type="number" value="2400" class="w-full h-9 px-gutter-md rounded bg-light-surface dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Height (px)</span>
+              <input type="number" value="1800" class="w-full h-9 px-gutter-md rounded bg-light-surface dark:bg-dark-surface-card border border-light-border dark:border-dark-border font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            </label>
+          </div>
+          <!-- COMPONENT: toggle-label -->
+          <label data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="inline-flex items-center justify-between gap-gutter-lg cursor-pointer">
+            <span data-design-text-token="body-md" class="text-body-md text-light-on-surface dark:text-dark-on-surface">Maintain aspect ratio</span>
+            <button type="button" role="switch" aria-checked="true" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-light-primary dark:bg-dark-primary">
+              <span class="pointer-events-none inline-block h-3.5 w-3.5 translate-x-4 rounded-full bg-light-on-primary dark:bg-dark-on-surface"></span>
+            </button>
+          </label>
+          <button type="button" class="w-full h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Apply Resize</button>
+        </div>
+
+        <!-- Panel: Background Removal -->
+        <div id="panel-bg-remove" hidden class="tool-panel flex flex-col gap-gutter-xl">
+          <div class="flex items-center justify-between border-b border-light-border dark:border-dark-border pb-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Background Removal</h2>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted dark:text-dark-muted">Isolate the primary subject and replace the backdrop with transparency.</p>
+          <button id="btn-run-bg-remove" type="button" class="w-full h-9 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm">
+            <i data-lucide="eraser" class="w-4 h-4" aria-hidden="true"></i>
+            <span>Remove Background</span>
+          </button>
+          <div id="bg-remove-status" hidden class="p-gutter-md rounded bg-light-surface dark:bg-dark-surface-card border border-light-border dark:border-dark-border flex items-center gap-gutter-sm">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Subject isolated cleanly. Ready to export PNG.</span>
+          </div>
+        </div>
+
+        <!-- Bottom Inspector Metadata -->
+        <div class="pt-gutter-lg border-t border-light-border dark:border-dark-border flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">Format</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">JPG · sRGB</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted dark:text-dark-muted">File Size</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">1.84 MB</span>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+
+      const html = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      themeToggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+      });
+
+      const img = document.getElementById('editor-image');
+      const cropOverlay = document.getElementById('crop-overlay');
+      const canvasBgLayer = document.getElementById('canvas-bg-layer');
+      const toast = document.getElementById('editor-toast');
+      const toastMsg = document.getElementById('toast-message');
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 2200);
+      }
+
+      // Tool rail switching
+      const toolBtns = document.querySelectorAll('.tool-btn');
+      const panels = document.querySelectorAll('.tool-panel');
+      const panelMap = {
+        'select': 'panel-adjust',
+        'adjust': 'panel-adjust',
+        'filters': 'panel-filters',
+        'crop': 'panel-crop',
+        'rotate': 'panel-rotate',
+        'flip': 'panel-rotate',
+        'resize': 'panel-resize',
+        'bg-remove': 'panel-bg-remove'
+      };
+
+      toolBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tool = btn.dataset.tool;
+          toolBtns.forEach(b => {
+            b.setAttribute('aria-pressed', 'false');
+            b.className = 'tool-btn w-12 py-gutter-sm rounded flex flex-col items-center gap-gutter-xs text-light-muted dark:text-dark-muted hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-secondary dark:hover:bg-dark-surface-card transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.className = 'tool-btn w-12 py-gutter-sm rounded flex flex-col items-center gap-gutter-xs bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container border border-brand-violet/40 transition-colors duration-state-change';
+
+          panels.forEach(p => p.hidden = true);
+          const target = document.getElementById(panelMap[tool] || 'panel-adjust');
+          if (target) target.hidden = false;
+          cropOverlay.hidden = (tool !== 'crop');
+        });
+      });
+
+      // Live Adjust Sliders
+      let state = { brightness: 0, contrast: 0, saturation: 0, temperature: 0, filterCss: '', rot: 0, flipX: 1, flipY: 1, zoom: 100 };
+
+      function applyImageStyles() {
+        const b = 100 + Number(state.brightness);
+        const c = 100 + Number(state.contrast);
+        const s = 100 + Number(state.saturation);
+        const sepia = state.temperature > 0 ? state.temperature * 0.6 : 0;
+        const hue = state.temperature < 0 ? state.temperature * 0.4 : 0;
+        img.style.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) sepia(${sepia}%) hue-rotate(${hue}deg) ${state.filterCss}`;
+        img.style.transform = `scale(${state.zoom / 100 * state.flipX}, ${state.zoom / 100 * state.flipY}) rotate(${state.rot}deg)`;
+      }
+
+      ['brightness', 'contrast', 'saturation', 'temperature'].forEach(key => {
+        const slider = document.getElementById(`slider-${key}`);
+        const valEl = document.getElementById(`val-${key}`);
+        slider.addEventListener('input', () => {
+          state[key] = slider.value;
+          valEl.textContent = slider.value > 0 ? `+${slider.value}` : slider.value;
+          applyImageStyles();
+        });
+      });
+
+      document.getElementById('btn-reset-adjust').addEventListener('click', () => {
+        ['brightness', 'contrast', 'saturation', 'temperature'].forEach(key => {
+          state[key] = 0;
+          document.getElementById(`slider-${key}`).value = 0;
+          document.getElementById(`val-${key}`).textContent = '0';
+        });
+        applyImageStyles();
+        showToast('Adjustments reset');
+      });
+
+      // Filter presets
+      document.querySelectorAll('.filter-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterCss = btn.dataset.filter === 'none' ? '' : btn.dataset.filter;
+          applyImageStyles();
+        });
+      });
+
+      // Rotate & Flip
+      document.getElementById('btn-rot-left').addEventListener('click', () => { state.rot -= 90; applyImageStyles(); });
+      document.getElementById('btn-rot-right').addEventListener('click', () => { state.rot += 90; applyImageStyles(); });
+      document.getElementById('btn-flip-h').addEventListener('click', () => { state.flipX *= -1; applyImageStyles(); });
+      document.getElementById('btn-flip-v').addEventListener('click', () => { state.flipY *= -1; applyImageStyles(); });
+
+      // Zoom
+      const zoomReadout = document.getElementById('zoom-readout');
+      document.getElementById('btn-zoom-in').addEventListener('click', () => {
+        state.zoom = Math.min(200, state.zoom + 10);
+        zoomReadout.textContent = `${state.zoom}%`;
+        applyImageStyles();
+      });
+      document.getElementById('btn-zoom-out').addEventListener('click', () => {
+        state.zoom = Math.max(50, state.zoom - 10);
+        zoomReadout.textContent = `${state.zoom}%`;
+        applyImageStyles();
+      });
+
+      // Before / After hold
+      const btnCompare = document.getElementById('btn-compare');
+      btnCompare.addEventListener('mousedown', () => { img.style.filter = 'none'; });
+      btnCompare.addEventListener('mouseup', applyImageStyles);
+      btnCompare.addEventListener('mouseleave', applyImageStyles);
+
+      // Save & Export feedback
+      document.getElementById('btn-save').addEventListener('click', () => showToast('Project saved'));
+      document.getElementById('btn-export').addEventListener('click', () => showToast('Exported Terracotta-Studio-Vase.png'));
+      document.getElementById('btn-run-bg-remove').addEventListener('click', () => {
+        canvasBgLayer.classList.add('checkerboard-bg');
+        document.getElementById('bg-remove-status').hidden = false;
+        showToast('Background removed');
+      });
+    });
+  </script>
+
+
+</body></html>
